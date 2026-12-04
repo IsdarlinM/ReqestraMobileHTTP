@@ -37,6 +37,8 @@ import com.imr.reqestra.presentation.i18n.tr
 private const val REPOSITORY_URL = "https://github.com/IsdarlinM/ReqestraMobileHTTP"
 private const val DOCUMENTATION_URL =
     "https://github.com/IsdarlinM/ReqestraMobileHTTP/blob/main/docs/USER_GUIDE.md"
+private const val PRIVACY_POLICY_URL =
+    "https://github.com/IsdarlinM/ReqestraMobileHTTP/blob/main/PRIVACY_POLICY.md"
 private const val ISSUES_URL =
     "https://github.com/IsdarlinM/ReqestraMobileHTTP/issues"
 
@@ -104,6 +106,14 @@ fun AboutScreen(modifier: Modifier = Modifier) {
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(tr("Ayuda y recursos"), style = MaterialTheme.typography.titleMedium)
+                OutlinedButton(
+                    onClick = { links.openUri(PRIVACY_POLICY_URL) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(Icons.Outlined.Description, contentDescription = null)
+                    Text(tr("Política de privacidad"), modifier = Modifier.padding(horizontal = 8.dp))
+                    Icon(Icons.Outlined.OpenInNew, contentDescription = null)
+                }
                 Button(
                     onClick = { links.openUri(DOCUMENTATION_URL) },
                     modifier = Modifier.fillMaxWidth(),

@@ -9,7 +9,7 @@ PayPal donations remain unchanged. Ads do not unlock or block functionality.
 
 Before distribution:
 - In AdMob Privacy & messaging, configure applicable consent messages (European regulations and US states).
-- Publish a public privacy policy, including Google SDK collection/sharing and a contact method.
+- Enter the public [Privacy Policy](../PRIVACY_POLICY.md) URL in Play Console and AdMob; verify access without signing in. The app links to it from About & Help.
 - Serve web/app-ads.txt at the root of the developer website; confirm the exact line in AdMob.
 - Link the developer website in Play Console and complete AdMob verification and app readiness review.
 - In Play Console declare ads, advertising ID (check merged release manifest), and Data safety accurately.

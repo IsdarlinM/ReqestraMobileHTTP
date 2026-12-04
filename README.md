@@ -1,5 +1,7 @@
 # Reqestra 3.5.1 — Android and Web
 
+[Privacy Policy](PRIVACY_POLICY.md) · [Security Policy](SECURITY.md)
+
 **Reqestra** is an HTTP workbench for **native Android and web browsers**, designed for development, API debugging, and authorized security testing. It lets users build, modify, send, and inspect complete HTTP requests without limiting editing to HTML.
 
 ```text
