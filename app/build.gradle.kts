@@ -11,7 +11,7 @@ plugins {
 val paypalHostedButtonId = providers.gradleProperty("paypalHostedButtonId").orNull
     ?.trim()?.takeIf { it.isNotEmpty() } ?: "DZW75X5SML2RJ"
 require(paypalHostedButtonId.matches(Regex("[A-Za-z0-9]{0,64}"))) {
-    "paypalHostedButtonId contiene caracteres no permitidos."
+    "paypalHostedButtonId contains unsupported characters."
 }
 
 android {

@@ -1,5 +1,6 @@
 package com.imr.reqestra.data.network
 
+import com.imr.reqestra.BuildConfig
 import com.imr.reqestra.data.session.InMemorySessionRepository
 import com.imr.reqestra.domain.model.BodyMode
 import com.imr.reqestra.domain.model.HttpMethodOption
@@ -86,4 +87,18 @@ class HttpEngineTest {
         assertEquals("flow=redirect", redirected.getHeader("Cookie"))
     }
 
+    @Test fun defaultUserAgentUsesCurrentVersionAndRespectsOverride() = runBlocking {
+        repeat(2) { server.enqueue(MockResponse().setBody("ok")) }
+        val draft = RequestDraft(url = server.url("/agent").toString())
+        assertTrue(engine.execute(draft) is OperationResult.Success)
+        assertEquals("Reqestra/${BuildConfig.VERSION_NAME.removeSuffix("-debug")} Android",
+            server.takeRequest(5, TimeUnit.SECONDS)?.getHeader("User-Agent"))
+        assertTrue(engine.execute(draft.copy(headersText = "user-agent: CustomClient/1")) is OperationResult.Success)
+        assertEquals("CustomClient/1", server.takeRequest(5, TimeUnit.SECONDS)?.getHeader("User-Agent"))
+    }
+
+    @Test fun cleartextRequiresExplicitOptIn() = runBlocking {
+        val result = engine.execute(RequestDraft(url = "http://localhost:12345/", allowCleartext = false))
+        assertTrue(result is OperationResult.Failure)
+    }
 }

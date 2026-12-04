@@ -29,6 +29,14 @@ jobs:
         run: |
           chmod +x gradlew scripts/verify.sh
           ./scripts/verify.sh
+      - name: Validate optimized release bundle
+        run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:lintRelease :app:bundleRelease
+      - name: Upload unsigned release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: reqestra-release-unsigned
+          path: app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
       - name: Upload debug APK
         if: success()
         uses: actions/upload-artifact@v4

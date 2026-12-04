@@ -1,5 +1,6 @@
 package com.imr.reqestra.data.network
 
+import com.imr.reqestra.BuildConfig
 import com.imr.reqestra.core.request.RequestComposer
 import com.imr.reqestra.core.security.SensitiveDataRedactor
 import com.imr.reqestra.core.validation.RequestValidator
@@ -62,7 +63,7 @@ class HttpEngine(
             .cookieJar(cookieJar)
             .addNetworkInterceptor(OriginBoundRedirectGuard(url))
             .followRedirects(draft.followRedirects)
-            .followSslRedirects(draft.followRedirects)
+            .followSslRedirects(false)
             .callTimeout(draft.timeoutSeconds.toLong(), TimeUnit.SECONDS)
         if (draft.forceHttp1) clientBuilder.protocols(listOf(Protocol.HTTP_1_1))
         val client = clientBuilder.build()
@@ -72,8 +73,8 @@ class HttpEngine(
             .headers(finalHeaders.toOkHttpHeaders())
 
         if (finalHeaders.none { it.name.equals("User-Agent", ignoreCase = true) }) {
-            requestBuilder.header("User-Agent", "Reqestra/2.0.0 Android")
-            finalHeaders = finalHeaders + ParsedHeader("User-Agent", "Reqestra/2.0.0 Android")
+            requestBuilder.header("User-Agent", "Reqestra/${BuildConfig.VERSION_NAME.removeSuffix("-debug")} Android")
+            finalHeaders = finalHeaders + ParsedHeader("User-Agent", "Reqestra/${BuildConfig.VERSION_NAME.removeSuffix("-debug")} Android")
         }
 
         val mediaType = validated.contentType?.toMediaTypeOrNull()
