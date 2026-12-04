@@ -21,7 +21,7 @@ android {
     defaultConfig {
         manifestPlaceholders["admobAppId"] = "ca-app-pub-3268106284812281~3653755535"
         buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3268106284812281/8172244180\"")
-        applicationId = "com.imr.reqestra"
+        applicationId = "com.imaria.reqestra"
         minSdk = 26
         targetSdk = 36
         versionCode = 10

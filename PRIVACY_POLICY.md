@@ -2,7 +2,7 @@
 
 **Effective date and last updated:** December 4, 2026
 
-**Application:** Reqestra - HTTP & API Client (Android package: `com.imr.reqestra`).
+**Application:** Reqestra - HTTP & API Client (Android package: `com.imaria.reqestra`).
 
 This Privacy Policy explains how the Reqestra Android application, maintained by the developer of the [Reqestra project](https://github.com/IsdarlinM/ReqestraMobileHTTP), handles information. Reqestra is an HTTP and API development tool funded in part by advertising and optional contributions. It does not require a Reqestra account.
 

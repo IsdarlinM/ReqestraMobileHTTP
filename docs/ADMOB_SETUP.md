@@ -8,6 +8,7 @@ sessions, responses, discovery, automation or HTML previews. No workspace data i
 PayPal donations remain unchanged. Ads do not unlock or block functionality.
 
 Before distribution:
+- Link the production package `com.imaria.reqestra` in AdMob and Google Play, not the former package `com.imr.reqestra`.
 - In AdMob Privacy & messaging, configure applicable consent messages (European regulations and US states).
 - Enter the public [Privacy Policy](../PRIVACY_POLICY.md) URL in Play Console and AdMob; verify access without signing in. The app links to it from About & Help.
 - Serve web/app-ads.txt at the root of the developer website; confirm the exact line in AdMob.

@@ -32,7 +32,7 @@ termux-setup-storage
 bash scripts/build-termux.sh --open
 ```
 
-The **debug** package (`com.imr.reqestra.debug`) installs separately from the release APK (`com.imr.reqestra`). Do not uninstall your app to update it: preserving installed release data requires a release build signed with the **same key** as the previous installation.
+The **debug** package (`com.imaria.reqestra.debug`) installs separately from the release APK (`com.imaria.reqestra`). The former package `com.imr.reqestra` is a different Android app. Its data is not migrated automatically. Do not uninstall it to force an update. Future updates to `com.imaria.reqestra` require compatible signing and a higher version code. For a signed Play bundle run `bash scripts/build-play-release.sh` with your existing upload key.
 
 See the [3.5.1 release notes](docs/RELEASE_3.5.1.md).
 

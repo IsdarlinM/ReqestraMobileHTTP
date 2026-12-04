@@ -38,7 +38,7 @@ cd ..
 bash scripts/build-termux.sh --open
 ```
 
-**Important installation warning:** the debug APK uses `applicationId=com.imr.reqestra.debug`, while the production app uses `com.imr.reqestra`. Therefore, a debug build **cannot replace an installed release build** or recover its data. Updating a release without data loss requires the same application ID and signing key. Do not uninstall the previous version just to force installation.
+**Important installation warning:** the debug APK uses `applicationId=com.imaria.reqestra.debug`, while the production app uses `com.imaria.reqestra`. Therefore, a debug build **cannot replace an installed release build** or recover its data. Updating a release without data loss requires the same application ID and signing key. Do not uninstall the previous version just to force installation. The former release package `com.imr.reqestra` remains a separate app; its data is not migrated. Build and sign the Play bundle with `bash scripts/build-play-release.sh`.
 
 ## Recommended checks before distribution
 
