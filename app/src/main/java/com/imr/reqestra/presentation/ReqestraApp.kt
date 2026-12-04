@@ -105,7 +105,7 @@ fun ReqestraApp(
         context.getSharedPreferences("reqestra_ui", android.content.Context.MODE_PRIVATE)
     }
     val deviceLanguage = ReqestraLanguages.normalize(
-        context.resources.configuration.locales.get(0)?.language
+        LocalConfiguration.current.locales.get(0)?.language
     )
     var language by rememberSaveable {
         mutableStateOf(
