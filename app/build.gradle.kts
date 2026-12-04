@@ -19,6 +19,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-3268106284812281~3653755535"
+        buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3268106284812281/8172244180\"")
         applicationId = "com.imr.reqestra"
         minSdk = 26
         targetSdk = 36
@@ -36,6 +38,8 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
@@ -60,6 +64,8 @@ kotlin {
 }
 
 dependencies {
+    implementation("com.google.android.gms:play-services-ads:25.5.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     val composeBom = platform("androidx.compose:compose-bom:2026.06.00")
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.activity:activity-compose:1.12.4")

@@ -1,6 +1,8 @@
 package com.imr.reqestra.presentation
 
 import com.imr.reqestra.R
+import com.imr.reqestra.ads.AdaptiveAdBanner
+import androidx.compose.material3.TextButton
 import com.imr.reqestra.presentation.i18n.LocalReqestraLanguage
 import com.imr.reqestra.presentation.i18n.ReqestraLanguages
 import com.imr.reqestra.presentation.i18n.tr
@@ -93,6 +95,9 @@ fun ReqestraApp(
     darkTheme: Boolean,
     onToggleTheme: () -> Unit,
     viewModel: MainViewModel = viewModel(),
+    adsReady: Boolean = false,
+    privacyOptionsRequired: Boolean = false,
+    onPrivacyOptions: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var openMenu by remember { mutableStateOf(false) }
@@ -327,7 +332,18 @@ fun ReqestraApp(
             }
         },
     ) { padding ->
-        Box(modifier = Modifier.fillMaxSize().padding(padding)) {
+        Column(modifier = Modifier.fillMaxSize().padding(padding)) {
+            if (privacyOptionsRequired && state.selectedSection == AppSection.ABOUT) {
+                TextButton(onClick = onPrivacyOptions, modifier = Modifier.padding(horizontal = 12.dp)) {
+                    Text(tr("Opciones de privacidad publicitaria"))
+                }
+            }
+            if (adsReady && !state.isLoading && state.selectedSection in setOf(
+                    AppSection.COLLECTIONS, AppSection.HISTORY, AppSection.PLUGINS, AppSection.ABOUT,
+                )) {
+                AdaptiveAdBanner()
+            }
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (state.selectedSection) {
                 AppSection.REQUEST -> WorkspaceScreen(
                     draft = state.draft,
@@ -430,6 +446,7 @@ fun ReqestraApp(
                     viewModel::clearHistory, Modifier.fillMaxSize())
             }
         }
+    }
     }
     if (openMenu) {
         MoreToolsSheet(

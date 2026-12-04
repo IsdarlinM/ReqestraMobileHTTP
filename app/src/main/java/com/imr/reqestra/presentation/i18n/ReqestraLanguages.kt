@@ -23,6 +23,8 @@ object ReqestraLanguages {
 
     // Record: [English fallback, Russian, Mandarin Chinese, Portuguese, French].
     private val catalog: Map<String, Array<String>> = mapOf(
+        "Opciones de privacidad publicitaria" to arrayOf("Advertising privacy options", "Настройки конфиденциальности рекламы", "广告隐私选项", "Opções de privacidade de publicidade", "Options de confidentialité publicitaire"),
+        "Publicidad" to arrayOf("Advertisement", "Реклама", "广告", "Publicidade", "Publicité"),
         "Acerca de y ayuda" to arrayOf("About & Help", "О приложении и помощь", "关于与帮助", "Sobre e ajuda", "À propos et aide"),
         "Aprende a usar Reqestra y consulta sus recursos." to arrayOf("Learn to use Reqestra and find helpful resources.", "Узнайте, как использовать Reqestra, и найдите полезные материалы.", "了解如何使用 Reqestra 并查看帮助资源。", "Aprenda a usar o Reqestra e consulte os recursos disponíveis.", "Découvrez comment utiliser Reqestra et ses ressources."),
         "ACERCA DE" to arrayOf("ABOUT", "О ПРИЛОЖЕНИИ", "关于", "SOBRE", "À PROPOS"),

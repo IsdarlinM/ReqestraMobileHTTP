@@ -13,13 +13,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.view.WindowCompat
 import com.imr.reqestra.presentation.ReqestraApp
+import com.imr.reqestra.ads.AdConsentController
 import com.imr.reqestra.presentation.theme.ReqestraTheme
 import com.imr.reqestra.presentation.theme.UiThemePreference
 
 class MainActivity : ComponentActivity() {
+    private lateinit var adConsent: AdConsentController
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        adConsent = AdConsentController(this)
         setContent {
             val preferences = remember {
                 getSharedPreferences("reqestra_ui", MODE_PRIVATE)
@@ -42,6 +46,9 @@ class MainActivity : ComponentActivity() {
             ReqestraTheme(darkTheme = darkTheme) {
                 ReqestraApp(
                     darkTheme = darkTheme,
+                    adsReady = adConsent.adsReady,
+                    privacyOptionsRequired = adConsent.privacyOptionsRequired,
+                    onPrivacyOptions = adConsent::showPrivacyOptions,
                     onToggleTheme = {
                         val next = UiThemePreference.toggled(darkTheme)
                         chosenMode = next
@@ -50,5 +57,6 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+        adConsent.start()
     }
 }
